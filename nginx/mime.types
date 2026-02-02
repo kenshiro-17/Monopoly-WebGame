@@ -1,0 +1,46 @@
+types {
+    # Text
+    text/html                             html htm shtml;
+    text/css                              css;
+    text/xml                              xml;
+    text/plain                            txt;
+    text/javascript                       js mjs;
+
+    # Application
+    application/json                      json;
+    application/javascript                js;
+    application/xml                       xml;
+    application/wasm                      wasm;
+    application/octet-stream              bin exe dll data;
+
+    # Unity WebGL specific
+    application/octet-stream              data;
+    application/wasm                      wasm;
+    application/gzip                      unityweb gz;
+
+    # Images
+    image/gif                             gif;
+    image/jpeg                            jpeg jpg;
+    image/png                             png;
+    image/svg+xml                         svg svgz;
+    image/webp                            webp;
+    image/x-icon                          ico;
+
+    # Fonts
+    font/woff                             woff;
+    font/woff2                            woff2;
+    font/ttf                              ttf;
+    font/otf                              otf;
+    application/vnd.ms-fontobject         eot;
+
+    # Audio
+    audio/mpeg                            mp3;
+    audio/ogg                             ogg;
+    audio/wav                             wav;
+    audio/webm                            weba;
+
+    # Video
+    video/mp4                             mp4;
+    video/webm                            webm;
+    video/ogg                             ogv;
+}

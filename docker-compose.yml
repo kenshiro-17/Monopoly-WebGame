@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Backend game server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: monopoly-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - WS_HEARTBEAT_INTERVAL=30000
+      - LOBBY_CLEANUP_INTERVAL=300000
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - monopoly-network
+
+  # Web server for Unity WebGL build
+  nginx:
+    image: nginx:alpine
+    container_name: monopoly-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/mime.types:/etc/nginx/mime.types:ro
+      - ./unity-build:/usr/share/nginx/html:ro
+      - ./web:/usr/share/nginx/html/landing:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - backend
+    networks:
+      - monopoly-network
+
+  # SSL certificate management (optional)
+  certbot:
+    image: certbot/certbot
+    container_name: monopoly-certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+networks:
+  monopoly-network:
+    driver: bridge

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monopoly Online - Play with Friends!</title>
+    <meta name="description" content="Play classic Monopoly online with up to 8 friends! No account needed - just create a game and share the invite link.">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Monopoly Online - Play with Friends!">
+    <meta property="og:description" content="Play classic Monopoly online with up to 8 friends! No account needed.">
+    <meta property="og:image" content="/landing/assets/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/landing/assets/favicon.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1E8449;
+            --dark-green: #145A32;
+            --light-green: #27AE60;
+            --red: #C0392B;
+            --blue: #2980B9;
+            --yellow: #F1C40F;
+            --cream: #FDF5E6;
+            --dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 4px 4px 0 var(--dark), 
+                         -2px -2px 0 var(--red);
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            color: var(--dark);
+        }
+
+        .invite-section {
+            display: none;
+        }
+
+        .invite-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .invite-code {
+            background: var(--cream);
+            border: 3px dashed var(--primary-green);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: var(--dark-green);
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 132, 73, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 132, 73, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--red), #E74C3C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(192, 57, 43, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: #ddd;
+        }
+
+        .divider span {
+            padding: 0 20px;
+            color: #888;
+            font-weight: 600;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 15px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature h3 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .feature p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .player-name-input {
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            color: var(--red);
+            margin-top: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ddd;
+            border-top: 4px solid var(--primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-inner {
+            position: relative;
+        }
+
+        footer {
+            margin-top: 30px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+            }
+
+            .invite-code {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">MONOPOLY</div>
+        <p class="tagline">🎲 Play online with up to 8 friends! 🏠</p>
+
+        <div class="card">
+            <div class="card-inner">
+                <!-- Main Menu -->
+                <div id="main-menu" class="invite-section active">
+                    <h2>Start Playing Now!</h2>
+                    <p style="color: #666; margin-bottom: 20px;">No account needed - just play!</p>
+                    
+                    <div class="input-group player-name-input">
+                        <label for="player-name">Your Name</label>
+                        <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="showCreateGame()">
+                        🎮 Create New Game
+                    </button>
+
+                    <div class="divider"><span>OR</span></div>
+
+                    <div class="input-group">
+                        <label for="join-code">Have an invite code?</label>
+                        <input type="text" id="join-code" placeholder="ABCD1234" maxlength="8">
+                    </div>
+                    <button class="btn btn-secondary" onclick="joinGame()">
+                        🚀 Join Game
+                    </button>
+
+                    <div class="error-message" id="error-message"></div>
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p style="margin-top: 10px; color: #666;">Connecting...</p>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">👥</div>
+                            <h3>2-8 Players</h3>
+                            <p>Play with friends</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📱</div>
+                            <h3>Any Device</h3>
+                            <p>Desktop or mobile</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Instant Play</h3>
+                            <p>No downloads</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Game Section -->
+                <div id="create-game" class="invite-section">
+                    <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                    <h2>🎉 Game Created!</h2>
+                    <p style="color: #666;">Share this code with your friends:</p>
+                    
+                    <div class="invite-code" id="generated-code">--------</div>
+                    
+                    <button class="btn btn-primary" onclick="copyInviteLink()">
+                        📋 Copy Invite Link
+                    </button>
+                    <button class="btn btn-outline" onclick="copyCode()">
+                        Copy Code Only
+                    </button>
+
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee;">
+                        <p style="color: #666; margin-bottom: 15px;">Ready to start?</p>
+                        <button class="btn btn-secondary" onclick="launchGame()">
+                            🚀 Enter Lobby
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for board game lovers</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE = window.location.origin;
+        let currentInviteCode = null;
+        let currentLobbyId = null;
+        let sessionToken = null;
+
+        // Check for invite code in URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname;
+            const match = path.match(/^\/join\/([A-Za-z0-9]+)$/);
+            if (match) {
+                document.getElementById('join-code').value = match[1].toUpperCase();
+            }
+
+            // Load saved name
+            const savedName = localStorage.getItem('playerName');
+            if (savedName) {
+                document.getElementById('player-name').value = savedName;
+            }
+        });
+
+        function showMainMenu() {
+            document.getElementById('main-menu').classList.add('active');
+            document.getElementById('create-game').classList.remove('active');
+        }
+
+        function showCreateGame() {
+            const playerName = document.getElementById('player-name').value.trim();
+            if (!playerName) {
+                showError('Please enter your name');
+                return;
+            }
+            
+            localStorage.setItem('playerName', playerName);
+            createNewGame(playerName);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('active', show);
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('error-message');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+            }, 5000);
+        }
+
+        async function createNewGame(playerName) {
+            showLoading(true);
+            hideError();
+
+            try {
+                const response = await fetch(`${API_BASE}/api/lobby/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        hostName: playerName
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentInviteCode = data.inviteCode;
+                    currentLobbyId = data.lobbyId;
+                    sessionToken = data.sessionToken;
+                    
+                    // Save session
+                    localStorage.setItem('sessionToken', sessionToken);
+                    localStorage.setItem('lobbyId', currentLobbyId);
+                    localStorage.setItem('inviteCode', currentInviteCode);
+
+                    document.getElementById('generated-code').textContent = currentInviteCode;
+                    document.getElementById('main-menu').classList.remove('active');
+                    document.getElementById('create-game').classList.add('active');
+                } else {
+                    showError(data.error || 'Failed to create game');
+                }
+            } catch (error) {
+                console.error('Error creating game:', error);
+                showError('Connection failed. Please try again.');
+            }
+
+            showLoading(false);
+        }
+
+        async function joinGame() {
+            const playerName = document.getElementById('player-name').value.trim();
+            const inviteCode = document.getElementById('join-code').value.trim().toUpperCase();
+
+            if (!playerName) {
+                showError('Please enter your name');
+                return;
+            }
+
+            if (!inviteCode || inviteCode.length < 6) {
+                showError('Please enter a valid invite code');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+            localStorage.setItem('playerName', playerName);
+
+            try {
+                const response = await fetch(`${API_BASE}/api/lobby/join`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inviteCode: inviteCode,
+                        playerName: playerName
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentInviteCode = inviteCode;
+                    currentLobbyId = data.lobbyId;
+                    sessionToken = data.sessionToken;
+                    
+                    // Save session
+                    localStorage.setItem('sessionToken', sessionToken);
+                    localStorage.setItem('lobbyId', currentLobbyId);
+                    localStorage.setItem('inviteCode', inviteCode);
+
+                    // Launch game directly
+                    launchGame();
+                } else {
+                    showError(data.error || 'Failed to join game');
+                }
+            } catch (error) {
+                console.error('Error joining game:', error);
+                showError('Connection failed. Please try again.');
+            }
+
+            showLoading(false);
+        }
+
+        function hideError() {
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+        function copyInviteLink() {
+            const link = `${window.location.origin}/join/${currentInviteCode}`;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Invite link copied to clipboard!');
+            }).catch(() => {
+                prompt('Copy this link:', link);
+            });
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(currentInviteCode).then(() => {
+                alert('Code copied!');
+            }).catch(() => {
+                prompt('Copy this code:', currentInviteCode);
+            });
+        }
+
+        function launchGame() {
+            // Construct game URL with session info
+            const gameUrl = `/game/index.html?lobbyId=${currentLobbyId}&token=${sessionToken}&invite=${currentInviteCode}`;
+            window.location.href = gameUrl;
+        }
+    </script>
+</body>
+</html>
